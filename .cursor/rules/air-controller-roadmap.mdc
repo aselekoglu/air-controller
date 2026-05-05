@@ -1,0 +1,13 @@
+---
+description: Read and update ROADMAP.md for every Air Controller agent session
+alwaysApply: true
+---
+
+# Air Controller — roadmap discipline
+
+- **Start:** Open and read the repo root [`ROADMAP.md`](ROADMAP.md) before substantive edits.
+- **Follow:** Implement work in **phase order** unless the user explicitly requests an exception; if you skip ahead, record why in `ROADMAP.md` **Notes**.
+- **End:** Update `ROADMAP.md` when you complete tasks, discover blockers, or change scope: checkboxes, **Last updated**, and **Session log** / **Notes** as needed.
+- **Completeness:** Do not check **Phase complete** until that phase’s **Verification** section in `ROADMAP.md` is satisfied or waived in **Notes**.
+
+Also read [`AGENTS.md`](AGENTS.md) for the full contributor/agent checklist.

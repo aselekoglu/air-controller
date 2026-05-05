@@ -1,0 +1,48 @@
+# Default runtime configuration (override with --config path/to.yaml)
+
+# Optional: calibration block is also written by pressing o (profile) or merged via --profile
+calibration:
+  neutral_x: 0.5
+  neutral_y: 0.5
+  saved: false
+
+camera:
+  # Continuity Camera: iPhone is often 0, Mac built-in often 1 (run: air-controller --list-cameras)
+  device_index: 0
+  # For [ ] / --list-cameras only: highest index to try (many Macs only have 0–1; higher values spam OpenCV stderr)
+  probe_max_index: 1
+  # Longest side resized for MediaPipe (smaller = higher FPS; CPU inference — try 320 if still slow)
+  max_frame_side: 384
+
+tracking:
+  # MediaPipe Hands: 0 = lighter model (default), 1 = heavier/slightly more accurate
+  model_complexity: 0
+
+midi:
+  port_name: "Air Controller"
+  channel: 0  # 0-15
+  cc_x: 16
+  cc_y: 17
+  cc_open: 18
+  # Minimum milliseconds between sends on the same CC number (0 = off). Reduces DAW/plugin load.
+  min_interval_ms: 0
+
+# Gesture axes → MIDI: absolute uses full frame; relative needs n-key neutral + mapping.mode relative
+mapping:
+  mode: absolute  # absolute | relative
+  relative_span: 0.28
+  invert_x: true
+  invert_y: true
+  contrast: 1.0
+  output_dead_zone: 0.02
+
+gestures:
+  open_score_high: 0.42
+  open_score_low: 0.30
+  # smoothing_preset: responsive | steady | custom — overrides smoothing_alpha unless custom
+  smoothing_preset: custom
+  smoothing_alpha: 0.35
+  axis_dead_zone: 0.02
+
+latency:
+  rolling_window: 120
